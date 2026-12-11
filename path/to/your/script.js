@@ -132,7 +132,23 @@ const App = (function() {
         dom.modalOverlay2?.addEventListener('click', (e) => {
             if (e.target === dom.modalOverlay2) toggleModal(dom.modalOverlay2, false);
         });
-    }
+        }
+
+    const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        let current = 0;
+
+        function goTo(n) {
+            slides[current].classList.remove('active');
+            dots[current].classList.remove('active');
+            current = (n + slides.length) % slides.length;
+            slides[current].classList.add('active');
+            dots[current].classList.add('active');
+        }
+
+        document.getElementById('next').onclick = () => goTo(current + 1);
+        document.getElementById('prev').onclick = () => goTo(current - 1);
+        dots.forEach((dot, i) => dot.onclick = () => goTo(i));
 
     function toggleModal(modal, show) {
         if (!modal) return;
