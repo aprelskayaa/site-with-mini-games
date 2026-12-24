@@ -17,7 +17,7 @@
         }
 
         .home {
-            zoom: 1.6; 
+            zoom: 1.4; /* размер содержимого: 1 = как на макете */
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -44,6 +44,7 @@
             width: min(500px, 80%);
         }
 
+        /* все тексты лежат друг на друге, поэтому высота не прыгает */
         .about-texts {
             display: grid;
         }
@@ -127,11 +128,25 @@
             .start-btn:hover {
                 background: #4a7fbf;
             }
+
+        .site-logo {
+            position: absolute;
+            top: 14px;
+            left: 28px;
+            z-index: 5;
+        }
+
+            .site-logo img {
+                display: block;
+                height: 90px;
+                width: auto;
+            }
     </style>
 </head>
 <body>
 
     <header class="header">
+        <a href="index.html" class="site-logo" aria-label="На главную"><img src="textures/bely.png" alt="ИУБиП"></a>
         <nav>
             <a href="index.html" class="nav-link active">Главная</a>
             <a href="game.html" class="nav-link">Игры</a>
