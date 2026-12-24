@@ -10,6 +10,8 @@
         body {
             margin: 0;
             min-height: 100vh;
+            box-sizing: border-box;
+            padding-bottom: 140px; /* запас снизу, чтобы карточки не липли к краю */
             overflow-x: hidden;
             background: #000 url("textures/fon.jpg") top center / cover no-repeat;
             font-family: 'Montserrat', sans-serif;
@@ -18,8 +20,8 @@
         .games-slider {
             position: relative;
             height: 258px;
-            margin-top: 160px;
-            zoom: 1.5;
+            margin-top: 80px;
+            zoom: 1.5; /* размер карточек: 1 = исходный */
         }
 
         .game-card {
@@ -123,10 +125,24 @@
         #slider-next {
             left: calc(50% + 160px);
         }
+
+        .site-logo {
+            position: absolute;
+            top: 14px;
+            left: 28px;
+            z-index: 5;
+        }
+
+            .site-logo img {
+                display: block;
+                height: 90px;
+                width: auto;
+            }
     </style>
 </head>
 <body>
     <header class="header">
+        <a href="index.html" class="site-logo" aria-label="На главную"><img src="textures/bely.png" alt="ИУБиП"></a>
         <nav>
             <a href="index.html" class="nav-link">Главная</a>
             <a href="game.html" class="nav-link active">Игры</a>
